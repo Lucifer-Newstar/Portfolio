@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 URL = 'https://github.com/users/Lucifer-Newstar/contributions'
 PROFILE = 'https://github.com/Lucifer-Newstar'
 CACHE = Path(__file__).parent / 'data' / 'github-activity.json'
+STATS = Path(__file__).parent / 'data' / 'github-stats.json'
 
 class CalendarParser(HTMLParser):
     def __init__(self):
@@ -98,6 +99,54 @@ def snapshot():
         return None, True
 
 
+def bars_svg(vals, labels, title, cls, w=420, h=130):
+    top = max(vals) or 1
+    n = len(vals)
+    slot = (w - 20) / n
+    out = []
+    for i, (v, lab) in enumerate(zip(vals, labels)):
+        bh = round((h - 36) * v / top) if v else 0
+        x = 10 + i * slot + slot * 0.18
+        bw = slot * 0.64
+        y = h - 20 - bh
+        out.append(f'<rect class="{cls}" x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{max(bh, 2)}" rx="2"><title>{escape(lab)}: {v}</title></rect>')
+        out.append(f'<text x="{x + bw / 2:.1f}" y="{h - 6}" text-anchor="middle">{escape(lab[:3])}</text>')
+        if v:
+            out.append(f'<text class="gh-val" x="{x + bw / 2:.1f}" y="{y - 4}" text-anchor="middle">{v}</text>')
+    return f'<svg class="gh-bars" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title>' + ''.join(out) + '</svg>'
+
+
+def render_breakdown(days):
+    if not STATS.exists():
+        return ''
+    st = json.loads(STATS.read_text())
+    t = st['totals']
+    rows = [('commits', t['commits']), ('pull requests', t['prs']), ('code reviews', t['reviews']), ('issues', t['issues'])]
+    total = sum(v for _, v in rows) or 1
+    bars = ''.join(f'<div class="gh-row"><span>{k}</span><div class="gh-track"><i style="width:{max(v / total * 100, 1.5 if v else 0):.1f}%"></i></div><b>{v:,}</b><em>{v / total * 100:.1f}%</em></div>' for k, v in rows)
+    months = st['months']
+    per = {}
+    for d in days:
+        per[d['date'][:7]] = per.get(d['date'][:7], 0) + d['count']
+    keys = [f"{m['year']}-{[None,'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].index(m['label']):02d}" for m in months]
+    labels = [f"{m['label']} {m['year']}" for m in months]
+    monthly = bars_svg([per.get(k, 0) for k in keys], labels, 'Contributions per month, ' + str(months[0]['year']), 'gh-bar')
+    prs = bars_svg([m['prs'] for m in months], labels, 'Pull requests opened per month', 'gh-bar gh-bar-pr')
+    rev = bars_svg([m['reviews'] for m in months], labels, 'Code reviews per month', 'gh-bar gh-bar-rv')
+    fetched = datetime.fromisoformat(st['fetched_at']).astimezone(timezone(timedelta(hours=5, minutes=30))).strftime('%d %b %Y, %H:%M IST')
+    return f'''<div class="gh-break">
+      <p class="eyebrow">activity breakdown</p>
+      <h3>Commits, pull requests and code reviews</h3>
+      <p class="gh-range">{months[0]['year']} year to date · {fetched}</p>
+      <div class="gh-rows">{bars}</div>
+      <div class="gh-charts">
+        <figure><figcaption>Contributions per month</figcaption>{monthly}</figure>
+        <figure><figcaption>Pull requests opened per month</figcaption>{prs}</figure>
+        <figure><figcaption>Code reviews per month</figcaption>{rev}</figure>
+      </div>
+      <p class="gh-note">Source: GitHub GraphQL API contribution counts. Reviews are pull request reviews submitted on GitHub.</p>
+    </div>'''
+
 def render_activity():
     data, fallback = snapshot()
     if not data:
@@ -139,6 +188,7 @@ def render_activity():
     <div class="gh-overview"><div><p class="eyebrow">building in the open</p><h2>GitHub activity</h2><p class="gh-range">{range_text}</p></div><div class="gh-stats"><div><b>{total:,}</b><span>contributions</span></div><div><b>{active}</b><span>active days</span></div></div></div>
     <div class="gh-scroll" tabindex="0" role="region" aria-label="Full-year GitHub contribution calendar, scroll horizontally to explore">{svg}</div>
     <div class="gh-key"><span class="gh-mobile-hint">Swipe to explore the full year ← →</span><span class="gh-legend">Less <i class="gh-l0"></i><i class="gh-l1"></i><i class="gh-l2"></i><i class="gh-l3"></i><i class="gh-l4"></i> More</span></div>
+    {render_breakdown(days)}
     <div class="gh-foot"><span>Snapshot · {checked}</span><span>{status}</span></div>
     <p class="gh-note">Counts visible on GitHub, including any anonymized private contributions.</p>
   </div>

@@ -585,3 +585,17 @@ a.go{text-decoration:none;color:var(--cyan)}
 .gh-key{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 30px 17px;min-height:17px}.gh-legend{display:flex;gap:4px;align-items:center;font:10px var(--font-mono);color:var(--dim)}.gh-legend i{width:9px;height:9px;border-radius:2px}.gh-mobile-hint{display:none;font:10px var(--font-mono);color:var(--muted)}
 .gh-foot{border-top:1px solid var(--line);padding:14px 30px 5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:10.5px var(--font-mono);color:var(--dim)}.gh-note{font:10.5px var(--font-mono);color:var(--dim);padding:0 30px 16px;margin:3px 0 0}
 @media(max-width:640px){.gh-top{padding:15px 17px;font-size:10px;gap:10px}.gh-overview{padding:24px 18px 14px;flex-direction:column;align-items:flex-start;gap:22px}.gh-overview h2{font-size:26px}.gh-stats{gap:34px}.gh-stats b{font-size:27px}.gh-scroll{margin:0 18px}.gh-key{margin:8px 18px 15px;justify-content:space-between;flex-wrap:wrap}.gh-mobile-hint{display:inline}.gh-foot{padding:14px 18px 5px}.gh-note{padding:0 18px 16px;line-height:1.55}}
+.gh-break{margin:6px 30px 20px;padding-top:22px;border-top:1px solid var(--line)}
+.gh-break h3{font-size:20px;margin:6px 0 4px}
+.gh-rows{display:flex;flex-direction:column;gap:11px;margin:20px 0 24px}
+.gh-row{display:grid;grid-template-columns:120px 1fr 62px 52px;align-items:center;gap:14px;font:12px var(--font-mono);color:var(--muted,inherit)}
+.gh-track{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.gh-track i{display:block;height:100%;background:var(--green);border-radius:5px}
+.gh-row b{color:var(--green);font-weight:500;text-align:right}.gh-row em{font-style:normal;opacity:.7;text-align:right}
+.gh-charts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gh-charts figure{margin:0}.gh-charts figcaption{font:11px var(--font-mono);opacity:.75;margin-bottom:8px}
+.gh-bars{width:100%;height:auto;display:block;font:9px var(--font-mono);fill:currentColor;opacity:.95}
+.gh-bars text{fill:currentColor;opacity:.65}.gh-bars .gh-val{opacity:.9}
+.gh-bar{fill:rgba(var(--g-rgb),.55)}.gh-bar-pr{fill:var(--green)}.gh-bar-rv{fill:rgba(var(--g-rgb),.8)}
+@media(max-width:900px){.gh-charts{grid-template-columns:1fr}}
+@media(max-width:640px){.gh-break{margin:6px 18px 18px}.gh-row{grid-template-columns:92px 1fr 50px 44px;gap:8px;font-size:11px}}
