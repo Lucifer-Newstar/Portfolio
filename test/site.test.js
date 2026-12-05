@@ -251,3 +251,11 @@ test("final QA fixes: dialog traps Tab; terminal includes writing and now", () =
   assert.ok(!/\b[6-9]\d{9}\b|\+91/.test(text));
   assert.match(execFileSync("pdfinfo",[pdf]).toString(), /Pages:\s+1\b/);
 });
+
+test("GitHub breakdown shows commits, pull requests and code reviews from the cached API snapshot", () => {
+  const h=read('index.html');
+  assert.ok(h.includes('class="gh-break"') && h.includes('code reviews') && h.includes('pull requests'));
+  const s=JSON.parse(fs.readFileSync(path.join(SITE,'..','data','github-stats.json'),'utf8'));
+  assert.ok(s.fetched_at && s.totals.commits>0 && s.months.length>=1);
+  assert.ok(h.includes(s.totals.commits.toLocaleString('en-US')));
+});

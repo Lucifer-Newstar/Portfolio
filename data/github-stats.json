@@ -1,0 +1,110 @@
+{
+  "source": "GitHub GraphQL API",
+  "fetched_at": "2026-12-05T04:14:05.727780+00:00",
+  "from": "2026-01-01",
+  "to": "2026-12-05",
+  "totals": {
+    "commits": 2872,
+    "prs": 127,
+    "reviews": 16,
+    "issues": 0
+  },
+  "months": [
+    {
+      "label": "Jan",
+      "year": 2026,
+      "commits": 0,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Feb",
+      "year": 2026,
+      "commits": 1,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Mar",
+      "year": 2026,
+      "commits": 18,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Apr",
+      "year": 2026,
+      "commits": 43,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "May",
+      "year": 2026,
+      "commits": 18,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Jun",
+      "year": 2026,
+      "commits": 39,
+      "prs": 5,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Jul",
+      "year": 2026,
+      "commits": 36,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Aug",
+      "year": 2026,
+      "commits": 629,
+      "prs": 11,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Sep",
+      "year": 2026,
+      "commits": 605,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Oct",
+      "year": 2026,
+      "commits": 767,
+      "prs": 14,
+      "reviews": 16,
+      "issues": 0
+    },
+    {
+      "label": "Nov",
+      "year": 2026,
+      "commits": 782,
+      "prs": 96,
+      "reviews": 0,
+      "issues": 0
+    },
+    {
+      "label": "Dec",
+      "year": 2026,
+      "commits": 35,
+      "prs": 10,
+      "reviews": 0,
+      "issues": 0
+    }
+  ]
+}
